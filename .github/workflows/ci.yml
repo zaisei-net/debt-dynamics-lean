@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # deploy to GitHub Pages
+  pages: write    # deploy to GitHub Pages
+
+jobs:
+  build:
+    name: Build, axioms, blueprint and docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Build the library, replay it through the kernel, audit its axioms
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build-args: "--wfail"
+          leanchecker: "true"
+          axiom-audit: "true"
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+
+      - name: The library contains no sorry
+        run: |
+          if grep -rnw --include='*.lean' 'sorry' DebtDynamics DebtDynamics.lean; then
+            echo "sorry found in the library"; exit 1
+          fi
+
+      - name: Main theorems use only the standard axioms
+        run: |
+          ~/.elan/bin/lake env lean scripts/Axioms.lean | tee axioms.txt
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" -eq 11
+
+      - name: Blueprint, API documentation and GitHub Pages
+        uses: leanprover-community/docgen-action@main
+        with:
+          blueprint: true
+          homepage: home_page
+          build-page: false
+
+  comparator:
+    name: Statements match Challenge.lean (lake comparator, lake check)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Lean and the Mathlib cache, build
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+
+      - name: Install the sandbox used by lake comparator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          # Ubuntu 24.04 restricts unprivileged user namespaces, which bwrap needs.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: lake comparator
+        run: ~/.elan/bin/lake comparator --config comparator.json
+
+      - name: lake check
+        run: ~/.elan/bin/lake check

@@ -1,0 +1,92 @@
+module
+
+public import DebtDynamics.Math.SeqBounded
+public import DebtDynamics.Math.SumShift
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+
+/-!
+# Government debt-ratio dynamics: definitions
+
+Discrete time `t = 0, 1, 2, …`.
+* `b t`: government debt as a ratio to GDP (negative means net assets).
+* `s t`: primary surplus as a ratio to GDP in period `t` (negative means deficit).
+* `a = (1 + r) / (1 + g)`: the interest-growth factor, built from the interest rate `r`
+  and the growth rate `g`.
+
+The debt ratio follows `b (t+1) = a * b t - s (t+1)`. The discount factor is
+`q t = a ^ (-t)`, so `q t * b t` is the present value of period-`t` debt.
+
+離散時間で、`b t` は債務残高の対 GDP 比、`s t` はプライマリー黒字の対 GDP 比、
+`a = (1 + r) / (1 + g)` は利子・成長比。債務比率は `b (t+1) = a * b t - s (t+1)` に従う。
+割引因子は `q t = a ^ (-t)` で、`q t * b t` は第 `t` 期の債務の現在価値。
+-/
+
+@[expose] public section
+
+
+namespace DebtDynamics
+
+/-- The debt path `b` satisfies the law of motion `b (t+1) = a * b t - s (t+1)` in every period,
+given the interest-growth factor `a` and the primary surplus ratios `s`.
+The initial debt `b 0` is free. (`s 0` never enters.)
+
+債務比率の経路 `b` が、利子・成長比 `a` と黒字比率 `s` のもとで推移式
+`b (t+1) = a * b t - s (t+1)` を毎期満たすこと。初期債務 `b 0` は自由に与えられる。 -/
+def IsDebtPath (a : ℝ) (s b : ℕ → ℝ) : Prop :=
+  ∀ t : ℕ, b (t + 1) = a * b t - s (t + 1)
+
+/-- The discount factor `q t = a ^ (-t)`: it converts a period-`t` value into a period-0
+present value. It decreases in `t` when `a > 1` (`r > g`) and increases when `a < 1` (`r < g`).
+
+割引因子 `q t = a ^ (-t)`。第 `t` 期の値を第0期の現在価値に引き直す係数。 -/
+noncomputable def discount (a : ℝ) (t : ℕ) : ℝ := (a ^ t)⁻¹
+
+/-- Law of motion with a time-varying interest-growth factor
+`a t = (1 + r_t) / (1 + g_t)` (the factor from period `t` to `t+1`):
+`b (t+1) = a t * b t - s (t+1)`.
+
+時間に依存する利子・成長比のもとでの推移式。 -/
+def IsDebtPathVar (a s b : ℕ → ℝ) : Prop :=
+  ∀ t : ℕ, b (t + 1) = a t * b t - s (t + 1)
+
+/-- The time-varying discount factor `q t = 1 / (a 0 * a 1 * ⋯ * a (t-1))`, with `q 0 = 1`.
+
+時間に依存する割引因子 `q t = 1 / (a 0 ⋯ a (t-1))`。 -/
+noncomputable def discountVar (a : ℕ → ℝ) (t : ℕ) : ℝ := (∏ i ∈ Finset.range t, a i)⁻¹
+
+/-! ## The constant case as a special case of the time-varying one -/
+
+theorem isDebtPath_iff_var {a : ℝ} {s b : ℕ → ℝ} :
+    IsDebtPath a s b ↔ IsDebtPathVar (fun _ => a) s b := Iff.rfl
+
+theorem discount_eq_var (a : ℝ) : discount a = discountVar (fun _ => a) := by
+  funext t
+  simp [discount, discountVar, Finset.prod_const, Finset.card_range]
+
+/-! ## Basic facts about the discount factor -/
+
+section
+variable {a : ℕ → ℝ}
+
+theorem prod_range_pos (ha : ∀ t, 0 < a t) (t : ℕ) : 0 < ∏ i ∈ Finset.range t, a i :=
+  Finset.prod_pos fun i _ => ha i
+
+theorem discountVar_pos (ha : ∀ t, 0 < a t) (t : ℕ) : 0 < discountVar a t :=
+  inv_pos.mpr (prod_range_pos ha t)
+
+theorem discountVar_zero : discountVar a 0 = 1 := by simp [discountVar]
+
+/-- `q (t+1) * a t = q t`. -/
+theorem discountVar_succ_mul (ha : ∀ t, 0 < a t) (t : ℕ) :
+    discountVar a (t + 1) * a t = discountVar a t := by
+  unfold discountVar
+  rw [Finset.prod_range_succ, mul_inv, mul_assoc, inv_mul_cancel₀ (ha t).ne', mul_one]
+
+/-- `(a 0 ⋯ a (t-1)) * q t = 1`. -/
+theorem prod_mul_discountVar (ha : ∀ t, 0 < a t) (t : ℕ) :
+    (∏ i ∈ Finset.range t, a i) * discountVar a t = 1 :=
+  mul_inv_cancel₀ (prod_range_pos ha t).ne'
+
+end
+
+end DebtDynamics

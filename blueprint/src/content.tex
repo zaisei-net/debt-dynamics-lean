@@ -1,0 +1,294 @@
+% Blueprint content: shared by the web and print versions.
+
+\chapter{Introduction}
+
+Whether the government's transversality (no-Ponzi) condition holds, and whether it pins
+down the value of today's debt, depends on the sign of $r-g$, the gap between the interest
+rate and the growth rate. This blueprint states and proves the relevant facts for the
+deterministic linear model of the debt ratio, and links every statement to its Lean
+counterpart. All results are formalized in Lean~4 with Mathlib, without \texttt{sorry},
+and depend only on the axioms \texttt{propext}, \texttt{Quot.sound} and
+\texttt{Classical.choice}.
+
+The statements of the main theorems are collected, without proofs, in the file
+\texttt{Challenge.lean}; \texttt{lake comparator} checks in continuous integration that the
+library proves exactly those statements.
+
+\paragraph{What is not claimed.} The model is deterministic and linear. Which empirical
+interest rate and growth rate correspond to $r$ and $g$ is outside the formalization.
+The transversality condition is treated as a property of a sequence; it is not derived
+from optimization or equilibrium.
+
+\chapter{Model}
+
+\begin{definition}[Bounded sequence]
+  \label{def:bounded}
+  \lean{DebtDynamics.SeqBounded}
+  \leanok
+  A real sequence $(x_t)_{t\ge 0}$ is \emph{bounded} if there is $M$ with $|x_t|\le M$ for all $t$.
+\end{definition}
+
+\begin{definition}[Debt path]
+  \label{def:debt-path}
+  \lean{DebtDynamics.IsDebtPath}
+  \leanok
+  Let $a=(1+r)/(1+g)$ be the interest-growth factor and $(s_t)$ the primary surplus as a
+  ratio to GDP. A sequence $(b_t)$ of debt ratios is a \emph{debt path} if
+  $b_{t+1} = a\, b_t - s_{t+1}$ for all $t\ge 0$. The initial debt $b_0$ is arbitrary.
+\end{definition}
+
+\begin{definition}[Discount factor]
+  \label{def:discount}
+  \lean{DebtDynamics.discount}
+  \leanok
+  $q_t = a^{-t}$. The quantity $q_t b_t$ is the present value of period-$t$ debt.
+  The \emph{transversality condition} is $q_t b_t \to 0$.
+  The \emph{intertemporal budget constraint} is $b_0 = \sum_{k\ge 1} q_k s_k$
+  (the series converges and its sum is $b_0$).
+\end{definition}
+
+\begin{definition}[Time-varying factor]
+  \label{def:var}
+  \lean{DebtDynamics.IsDebtPathVar, DebtDynamics.discountVar}
+  \leanok
+  For a sequence $a_t>0$, a debt path satisfies $b_{t+1} = a_t b_t - s_{t+1}$, and the
+  discount factor is $q_t = (a_0 a_1\cdots a_{t-1})^{-1}$, with $q_0=1$.
+\end{definition}
+
+\begin{lemma}[Constant case]
+  \label{lem:const-var}
+  \lean{DebtDynamics.discount_eq_var}
+  \leanok
+  \uses{def:discount, def:var}
+  The constant case is the time-varying case with $a_t = a$; in particular $a^{-t} = (a\cdots a)^{-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $\prod_{i<t} a = a^t$.
+\end{proof}
+
+\begin{lemma}[One-step discounting]
+  \label{lem:disc-succ}
+  \lean{DebtDynamics.discountVar_succ_mul, DebtDynamics.prod_mul_discountVar}
+  \leanok
+  \uses{def:var}
+  If all $a_t>0$, then $q_{t+1} a_t = q_t$ and $(a_0\cdots a_{t-1}) q_t = 1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Immediate from the definition.
+\end{proof}
+
+\chapter{The present-value identity}
+
+\begin{theorem}[T1']
+  \label{thm:T1var}
+  \lean{DebtDynamics.T1var_pv_identity, DebtDynamics.pv_identity_var}
+  \leanok
+  \uses{def:var, lem:disc-succ}
+  If all $a_t>0$ and $(b_t)$ is a debt path, then for every $t$,
+  \[ q_t b_t = b_0 - \sum_{k=1}^{t} q_k s_k. \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induction on $t$: $q_{t+1}b_{t+1} = q_{t+1}(a_t b_t - s_{t+1}) = q_t b_t - q_{t+1}s_{t+1}$.
+\end{proof}
+
+\begin{theorem}[T1]
+  \label{thm:T1}
+  \lean{DebtDynamics.T1_pv_identity, DebtDynamics.pv_identity}
+  \leanok
+  \uses{thm:T1var, lem:const-var, def:debt-path}
+  If $a>0$ and $(b_t)$ is a debt path, then $q_t b_t = b_0 - \sum_{k=1}^{t} q_k s_k$ for every $t$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Special case of Theorem~\ref{thm:T1var}.
+\end{proof}
+
+\chapter{Interest rate above the growth rate}
+
+Throughout this chapter, $c>1$, $a_t\ge c$ for all $t$, and $|s_t|\le M$ for all $t$.
+
+\begin{lemma}[Geometric bound]
+  \label{lem:disc-le}
+  \lean{DebtDynamics.pow_le_prod, DebtDynamics.discountVar_le}
+  \leanok
+  \uses{def:var}
+  $c^t \le a_0\cdots a_{t-1}$, hence $q_t \le c^{-t}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induction on $t$.
+\end{proof}
+
+\begin{lemma}[Convergence of the present value of surpluses]
+  \label{lem:summable}
+  \lean{DebtDynamics.summable_bound, DebtDynamics.term_bound, DebtDynamics.summable_pv}
+  \leanok
+  \uses{lem:disc-le, def:bounded}
+  The series $S=\sum_{k\ge 1} q_k s_k$ converges absolutely.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $|q_k s_k| \le M c^{-k}$ and the geometric series converges.
+\end{proof}
+
+\begin{lemma}[Limit of discounted debt]
+  \label{lem:limit}
+  \lean{DebtDynamics.tendsto_pv}
+  \leanok
+  \uses{thm:T1var, lem:summable}
+  $q_t b_t \to b_0 - S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By Theorem~\ref{thm:T1var}, $q_t b_t = b_0 - \sum_{k\le t} q_k s_k$, and the partial sums tend to $S$.
+\end{proof}
+
+\begin{lemma}[Transversality and the budget constraint]
+  \label{lem:tvc-ibc}
+  \lean{DebtDynamics.transversality_iff_hasSum}
+  \leanok
+  \uses{lem:limit}
+  $q_t b_t \to 0$ if and only if $b_0 = S$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Uniqueness of limits and of sums.
+\end{proof}
+
+\begin{lemma}[Bounded implies transversality]
+  \label{lem:bdd-tvc}
+  \lean{DebtDynamics.transversality_of_bounded}
+  \leanok
+  \uses{lem:disc-le, def:bounded}
+  If $|b_t|\le B$ for all $t$, then $q_t b_t \to 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $|q_t b_t| \le B c^{-t} \to 0$.
+\end{proof}
+
+\begin{lemma}[Transversality implies bounded]
+  \label{lem:tvc-bdd}
+  \lean{DebtDynamics.discountVar_shift, DebtDynamics.abs_le_of_hasSum, DebtDynamics.bounded_of_transversality}
+  \leanok
+  \uses{lem:tvc-ibc, lem:summable}
+  If $q_t b_t \to 0$, then $|b_t| \le \sum_{j\ge 0} M c^{-(j+1)}$ for all $t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Fix $t$ and restart the path at period $t$: $b'_j = b_{t+j}$, $a'_j = a_{t+j}$,
+  $s'_j = s_{t+j}$. Its discount factor is $q'_j = (a_0\cdots a_{t-1})\, q_{t+j}$, so
+  $q'_j b'_j \to 0$ as well. By Lemma~\ref{lem:tvc-ibc} applied to the restarted path,
+  $b_t = \sum_{j\ge 1} q'_j s_{t+j}$, and $|q'_j s_{t+j}| \le M c^{-j}$.
+\end{proof}
+
+\begin{theorem}[T2']
+  \label{thm:T2var}
+  \lean{DebtDynamics.T2var_tfae, DebtDynamics.tfae_var}
+  \leanok
+  \uses{lem:bdd-tvc, lem:tvc-bdd, lem:tvc-ibc}
+  The following are equivalent: (i) $(b_t)$ is bounded; (ii) $q_t b_t\to 0$;
+  (iii) $b_0 = \sum_{k\ge1} q_k s_k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  (i)$\Rightarrow$(ii) by Lemma~\ref{lem:bdd-tvc}, (ii)$\Leftrightarrow$(iii) by
+  Lemma~\ref{lem:tvc-ibc}, (ii)$\Rightarrow$(i) by Lemma~\ref{lem:tvc-bdd}.
+\end{proof}
+
+\begin{theorem}[T2', divergence]
+  \label{thm:T2var-div}
+  \lean{DebtDynamics.T2var_diverge, DebtDynamics.tendsto_abs_atTop_var}
+  \leanok
+  \uses{lem:limit, lem:tvc-bdd, lem:disc-le}
+  If $(b_t)$ is not bounded, then $|b_t|\to\infty$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Let $L = b_0 - S$. By Lemma~\ref{lem:tvc-bdd}, $L\ne 0$. By Lemma~\ref{lem:limit},
+  eventually $|q_t b_t| > |L|/2$, so $|b_t| = (a_0\cdots a_{t-1})|q_t b_t| \ge c^t |L|/2 \to\infty$.
+\end{proof}
+
+\begin{theorem}[T2]
+  \label{thm:T2}
+  \lean{DebtDynamics.T2_summable, DebtDynamics.T2_tfae, DebtDynamics.T2_diverge}
+  \leanok
+  \uses{thm:T2var, thm:T2var-div, lem:summable, lem:const-var, def:debt-path}
+  Let $a>1$ and $(s_t)$ bounded. Then $\sum_{k\ge1} a^{-k}s_k$ converges, and for a debt
+  path the following are equivalent: (i) $(b_t)$ is bounded; (ii) $a^{-t} b_t \to 0$;
+  (iii) $b_0 = \sum_{k\ge1} a^{-k} s_k$. If they fail, $|b_t|\to\infty$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Special case $a_t = a$, $c = a$ of Theorems~\ref{thm:T2var} and~\ref{thm:T2var-div}.
+\end{proof}
+
+\chapter{Interest rate below the growth rate}
+
+\begin{lemma}[Closed form]
+  \label{lem:closed-form}
+  \lean{DebtDynamics.const_surplus_formula}
+  \leanok
+  \uses{def:debt-path}
+  If $a\ne 1$ and $s_t = c$ for all $t$, then $b_t = b^* + a^t (b_0 - b^*)$ with $b^* = -c/(1-a)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induction on $t$, using $a b^* - c = b^*$.
+\end{proof}
+
+\begin{theorem}[T3 (i)]
+  \label{thm:T3i}
+  \lean{DebtDynamics.T3_converge, DebtDynamics.const_surplus_tendsto, DebtDynamics.const_surplus_bounded}
+  \leanok
+  \uses{lem:closed-form, def:bounded}
+  If $0<a<1$ and $s_t=c$, then $b_t \to -c/(1-a)$ from any $b_0$; in particular $(b_t)$ is bounded.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $a^t\to 0$ and $0 \le a^t \le 1$ in Lemma~\ref{lem:closed-form}.
+\end{proof}
+
+\begin{theorem}[T3 (ii)]
+  \label{thm:T3ii}
+  \lean{DebtDynamics.T3_no_transversality, DebtDynamics.const_surplus_no_transversality}
+  \leanok
+  \uses{lem:closed-form, def:discount}
+  If $0<a<1$ and $s_t = c\ne 0$, then for every $b_0$, $a^{-t} b_t$ does not tend to $0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Lemma~\ref{lem:closed-form}, $a^{-t}b_t = a^{-t} b^* + (b_0-b^*)$ with $b^*\ne 0$.
+  If this tended to $0$, then $a^{-t}$ would converge, but $a^{-t}\to\infty$.
+\end{proof}
+
+\chapter{Interest rate equal to the growth rate}
+
+\begin{theorem}[T4]
+  \label{thm:T4}
+  \lean{DebtDynamics.T4_formula, DebtDynamics.T4_bounded_iff, DebtDynamics.equal_rate_formula, DebtDynamics.equal_rate_bounded_iff}
+  \leanok
+  \uses{thm:T1, def:bounded}
+  If $a=1$, then $b_t = b_0 - \sum_{k=1}^t s_k$, and $(b_t)$ is bounded if and only if the
+  partial sums $\sum_{k=1}^t s_k$ are bounded.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:T1} with $q_t = 1$; a constant minus a bounded sequence is bounded.
+\end{proof}
+
+\chapter{References}
+
+\begin{itemize}
+  \item J.~D. Hamilton and M.~A. Flavin, On the limitations of government borrowing:
+    a framework for empirical testing, \emph{American Economic Review} 76(4), 1986, 808--819.
+  \item H. Bohn, The sustainability of budget deficits in a stochastic economy,
+    \emph{Journal of Money, Credit and Banking} 27(1), 1995, 257--271.
+  \item J. Escolano, A practical guide to public debt dynamics, fiscal sustainability, and
+    cyclical adjustment of budgetary aggregates, IMF Technical Notes and Manuals 10/02, 2010.
+  \item O. Blanchard, Public debt and low interest rates, \emph{American Economic Review}
+    109(4), 2019, 1197--1229.
+\end{itemize}

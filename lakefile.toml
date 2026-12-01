@@ -1,0 +1,29 @@
+name = "DebtDynamics"
+version = "0.1.0"
+defaultTargets = ["DebtDynamics"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# The library: definitions, proofs and the main theorems (`DebtDynamics.MainTheorems`).
+[[lean_lib]]
+name = "DebtDynamics"
+
+# The challenge: the main statements with `sorry`, checked against
+# `DebtDynamics.MainTheorems` by `lake comparator` (see `comparator.json`).
+# Not a default target, so `lake build` stays sorry-free.
+[[lean_lib]]
+name = "Challenge"
+
+# `lake exe checkdecls <file>`: checks that the Lean names cited in the blueprint exist.
+# Called by the blueprint step of leanprover-community/docgen-action.
+[[lean_exe]]
+name = "checkdecls"
+root = "CheckDecls"
+supportInterpreter = true

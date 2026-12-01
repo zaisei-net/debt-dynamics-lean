@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "DebtDynamics.MainTheorems",
+  "theorem_names": [
+    "DebtDynamics.T1_pv_identity",
+    "DebtDynamics.T2_summable",
+    "DebtDynamics.T2_tfae",
+    "DebtDynamics.T2_diverge",
+    "DebtDynamics.T3_converge",
+    "DebtDynamics.T3_no_transversality",
+    "DebtDynamics.T4_formula",
+    "DebtDynamics.T4_bounded_iff",
+    "DebtDynamics.T1var_pv_identity",
+    "DebtDynamics.T2var_tfae",
+    "DebtDynamics.T2var_diverge"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

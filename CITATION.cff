@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Government debt dynamics, transversality and r - g in Lean"
+abstract: >-
+  A Lean 4 + Mathlib formalization of the deterministic linear model of the government
+  debt ratio. It proves that with r > g boundedness of the debt ratio, the transversality
+  condition and the intertemporal budget constraint are equivalent (otherwise the debt
+  ratio diverges), that with r < g and a constant nonzero surplus transversality fails on
+  every path, and the case r = g, together with extensions to a time-varying factor.
+authors:
+  - name: "gamishi"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/zaisei-net/debt-dynamics-lean"
+url: "https://zaisei-net.github.io/debt-dynamics-lean/"
+version: "0.1.0"
+date-released: "2026-12-01"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - fiscal sustainability
+  - government debt
+  - transversality condition
+  - no-Ponzi condition

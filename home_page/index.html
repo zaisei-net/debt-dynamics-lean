@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Government debt dynamics in Lean</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+a { color: #0b5cad; }
+code { background: #f3f3f3; padding: 0 .25em; }
+</style>
+</head>
+<body>
+<h1>Government debt dynamics, transversality and r - g</h1>
+<p>A Lean 4 + Mathlib formalization of the deterministic linear model of the government debt ratio,
+<code>b(t+1) = a b(t) - s(t+1)</code> with <code>a = (1+r)/(1+g)</code>.
+It proves when the transversality (no-Ponzi) condition holds and whether it pins down today's debt,
+depending on the sign of <code>r - g</code>.</p>
+<ul>
+<li><a href="blueprint/">Blueprint</a> (informal statements and proofs linked to Lean, with dependency graph) and <a href="blueprint.pdf">PDF</a></li>
+<li><a href="docs/">API documentation</a></li>
+<li><a href="https://github.com/zaisei-net/debt-dynamics-lean">Source code</a> (statements to trust: <code>Challenge.lean</code>)</li>
+</ul>
+<p lang="ja">政府債務比率の動学（横断性条件と金利・成長率の関係）を Lean 4 + Mathlib で形式化したもの。
+日本語の説明は <a href="https://github.com/zaisei-net/debt-dynamics-lean/blob/main/README.ja.md">README.ja.md</a>。</p>
+</body>
+</html>
