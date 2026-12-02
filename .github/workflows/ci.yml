@@ -20,11 +20,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Build the library, replay it through the kernel, audit its axioms
+      # Kernel replay of the whole project is done by `lake check` in the comparator job.
+      # (lean-action's bundled leanchecker crashed with exit code 139 on this project.)
+      - name: Build the library (warnings are errors), audit its axioms
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           build-args: "--wfail"
-          leanchecker: "true"
           axiom-audit: "true"
           axiom-audit-allow: "propext,Classical.choice,Quot.sound"
 
