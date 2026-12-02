@@ -99,9 +99,11 @@ continuous time, `0 < a < 1` with non-constant surpluses, non-uniform `r > g`.
 ## Related work
 
 Other Lean formalizations of economics, for context: geometrikz/econlib (a broad
-library including macroeconomics), EconCSLib, EconLib4. As far as we found (December 2026),
-the equivalences above for government debt had not been formalized before; this is the
-result of a search, not a guarantee.
+library including macroeconomics), EconCSLib, EconLib4. As far as we found, the equivalences above for
+government debt had not been formalized before. Search on 2026-12-02: GitHub repository and
+code search (Lean) for transversality, no-Ponzi, government debt, fiscal sustainability,
+intertemporal budget constraint; the contents of econlib, EconCSLib and EconLib4; web search
+for proof-assistant formalizations of macroeconomics. This is the result of a search, not a guarantee.
 
 ## Building
 
