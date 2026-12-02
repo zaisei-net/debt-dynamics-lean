@@ -1,5 +1,7 @@
 # Government debt dynamics, transversality and r - g in Lean
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24735048.svg)](https://doi.org/10.5281/zenodo.24735048)
+
 [日本語版 README](README.ja.md)
 
 A Lean 4 + Mathlib formalization of when the government's transversality (no-Ponzi)
@@ -118,3 +120,5 @@ lake env lean scripts/Axioms.lean
 ## License and citation
 
 Apache-2.0 ([LICENSE](LICENSE)). To cite, see [CITATION.cff](CITATION.cff).
+Archived on Zenodo: DOI [10.5281/zenodo.24735048](https://doi.org/10.5281/zenodo.24735048)
+(all versions; v0.1.0 is [10.5281/zenodo.24735049](https://doi.org/10.5281/zenodo.24735049)).

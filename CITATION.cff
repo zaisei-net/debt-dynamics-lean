@@ -10,6 +10,14 @@ abstract: >-
 authors:
   - name: "gamishi"
 type: software
+doi: "10.5281/zenodo.24735048"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24735048"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24735049"
+    description: "Version 0.1.0"
 license: Apache-2.0
 repository-code: "https://github.com/zaisei-net/debt-dynamics-lean"
 url: "https://zaisei-net.github.io/debt-dynamics-lean/"

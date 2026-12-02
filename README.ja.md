@@ -1,5 +1,7 @@
 # 政府債務の動学・横断性条件・r − g の Lean による形式化
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24735048.svg)](https://doi.org/10.5281/zenodo.24735048)
+
 [English README](README.md)
 
 政府債務の横断性条件（非ポンジ条件）が成り立つかどうか、またそれが今日の債務の価値を
@@ -101,3 +103,5 @@ econlib・EconCSLib・EconLib4 の中身、証明支援系によるマクロ経�
 ## ライセンスと引用
 
 Apache-2.0（[LICENSE](LICENSE)）。引用は [CITATION.cff](CITATION.cff) を参照。
+Zenodo に保存済み：DOI [10.5281/zenodo.24735048](https://doi.org/10.5281/zenodo.24735048)
+（全版共通。v0.1.0 は [10.5281/zenodo.24735049](https://doi.org/10.5281/zenodo.24735049)）。
