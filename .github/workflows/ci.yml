@@ -40,6 +40,17 @@ jobs:
           ~/.elan/bin/lake env lean scripts/Axioms.lean | tee axioms.txt
           test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt)" -eq 11
 
+      # Building the API documentation of all of Mathlib exhausted memory when spawning git
+      # ("resource exhausted, not enough memory"). Add swap and allow overcommit.
+      - name: Add swap space for the documentation build
+        run: |
+          sudo fallocate -l 12G /docgen-swapfile
+          sudo chmod 600 /docgen-swapfile
+          sudo mkswap /docgen-swapfile
+          sudo swapon /docgen-swapfile
+          sudo sysctl -w vm.overcommit_memory=1
+          free -h
+
       - name: Blueprint, API documentation and GitHub Pages
         uses: leanprover-community/docgen-action@main
         with:
