@@ -144,17 +144,41 @@ Mathlib では、数学では定義されない演算にも、便宜上の値を
 
 ## 文献
 
-各定理と文献との対応、文献からの変更点は、[`MainTheorems.lean`](DebtDynamics/MainTheorems.lean) の
-各定理の docstring に書いた。主な文献は Hamilton–Flavin (1986)、Bohn (1995)、
-Escolano (2010, IMF)、Blanchard (2019) である。書誌は [README.md](README.md) に載せている。
+各定理と文献との対応、文献からの変更点は、[`MainTheorems.lean`](DebtDynamics/MainTheorems.lean) の各定理の説明（docstring）に書いた。
+主な文献は次の四つである。
+
+- J. D. Hamilton and M. A. Flavin, "On the Limitations of Government Borrowing: A Framework for
+  Empirical Testing", American Economic Review 76(4), 1986, 808-819.
+- H. Bohn, "The Sustainability of Budget Deficits in a Stochastic Economy",
+  Journal of Money, Credit and Banking 27(1), 1995, 257-271.
+- J. Escolano, "A Practical Guide to Public Debt Dynamics, Fiscal Sustainability, and Cyclical
+  Adjustment of Budgetary Aggregates", IMF Technical Notes and Manuals 10/02, 2010.
+- O. Blanchard, "Public Debt and Low Interest Rates", American Economic Review 109(4), 2019, 1197-1229.
 
 ## 関連する取り組み
 
-経済学の Lean による形式化としては、geometrikz/econlib（マクロ経済学を含む広範なライブラリ）、
-EconCSLib、EconLib4 がある。2026-12-02 に調べた範囲では、政府債務についての上記の同値関係を
-形式化したものは見つからなかった（網羅を保証するものではない）。調べたのは、GitHub のリポジトリと
-Lean コードの検索（横断性条件、非ポンジ条件、政府債務、財政の持続可能性、異時点間の予算制約）、
-econlib・EconCSLib・EconLib4 の中身、証明支援系によるマクロ経済学の形式化のウェブ検索である。
+Lean による経済学と金融の形式化には、次のものがある。
+
+- MathEconLib（matheconlib/matheconlib）は、経済学のための共有ライブラリを目指している。
+  現在の対象はミクロ経済学が中心であり、政府債務を扱うファイルは見当たらなかった。
+- geometrikz/econlib は、ミクロ経済学とマクロ経済学の理論を広く形式化している。
+  家計や計画者の最適化問題での横断性条件、リカードの等価定理、課税平準化を扱うが、
+  政府債務比率の動学と `r` と `g` の大小の関係は扱っていない。
+- formal-applied-math/formal-mathfin は、確率的な割引キャッシュフローによる企業価値の評価で、
+  横断性条件と無限和の収束が同値であることを示している。このリポジトリの、横断性条件と
+  異時点間の予算制約の同値に構造が近い。ただし対象は企業価値であり、`r` と `g` の大小による違いは扱っていない。
+- marcodelpin/tollens は、歳出削減の後に債務比率が上がる条件を、整数の算術で確かめている。動学は扱っていない。
+- EconCSLib という名前のプロジェクトは二つある（gametheoryinlean/EconCSLib と、
+  AppliedModelingLib に改名した nikhgarg/EconCSLib）。どちらも政府債務は扱っていない。
+
+2026-12-19 に改めて調べた範囲では、政府債務比率について、上記の同値関係と、`r < g` での
+横断性条件の不成立を形式化したものは、このリポジトリのほかに見つからなかった。
+これは網羅を保証するものではない。調べたのは次のものである。
+
+- GitHub の Lean のコードの検索（transversality、no-Ponzi、government debt、public debt、
+  debt ratio、fiscal sustainability、intertemporal budget、budget constraint）
+- MathEconLib、econlib、EconCSLib（二つ）の全ファイルの語句の検索
+- 証明支援系（Lean、Coq、Isabelle）による政府債務の形式化のウェブ検索
 
 ## ライセンスと引用
 

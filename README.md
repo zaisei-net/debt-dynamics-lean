@@ -112,12 +112,28 @@ continuous time, `0 < a < 1` with non-constant surpluses, non-uniform `r > g`.
 
 ## Related work
 
-Other Lean formalizations of economics, for context: geometrikz/econlib (a broad
-library including macroeconomics), EconCSLib, EconLib4. As far as we found, the equivalences above for
-government debt had not been formalized before. Search on 2026-12-02: GitHub repository and
-code search (Lean) for transversality, no-Ponzi, government debt, fiscal sustainability,
-intertemporal budget constraint; the contents of econlib, EconCSLib and EconLib4; web search
-for proof-assistant formalizations of macroeconomics. This is the result of a search, not a guarantee.
+Lean formalizations of economics and finance, for context:
+
+- MathEconLib (matheconlib/matheconlib) aims to be a shared library for economics. Its current
+  focus is microeconomics; we found no files on government debt.
+- geometrikz/econlib formalizes a broad range of micro- and macroeconomic theory, including
+  transversality in household and planner optimization, Ricardian equivalence and tax smoothing.
+  It does not cover government debt-ratio dynamics or the role of `r` versus `g`.
+- formal-applied-math/formal-mathfin proves, for stochastic discounted-cash-flow firm valuation,
+  that transversality is equivalent to convergence of the infinite sum. This is structurally close
+  to the equivalence between transversality and the intertemporal budget constraint here, but the
+  object is firm value and the `r` versus `g` distinction is absent.
+- marcodelpin/tollens checks, in integer arithmetic, when a spending cut raises the debt ratio.
+  It does not treat dynamics.
+- Two projects are named EconCSLib (gametheoryinlean/EconCSLib, and nikhgarg/EconCSLib, renamed
+  AppliedModelingLib). Neither treats government debt.
+
+In a search on 2026-12-19 we found no other formalization, for the government debt ratio, of the
+equivalences above or of the failure of transversality when `r < g`. This is the result of a
+search, not a guarantee. We searched GitHub Lean code (transversality, no-Ponzi, government debt,
+public debt, debt ratio, fiscal sustainability, intertemporal budget, budget constraint); all files
+of MathEconLib, econlib and both EconCSLib projects; and the web for proof-assistant (Lean, Coq,
+Isabelle) formalizations of government debt.
 
 ## Building
 
