@@ -35,7 +35,7 @@
 - 横断性条件：`q t * b t → 0`（`t → ∞`）が成り立つ。
 - 異時点間の予算制約：`b 0 = Σ_{k≥1} q k * s k` が成り立つ（級数が収束し、和が `b 0` に等しい）。
 
-括弧内の英字は、対応する Lean の定義の名前である（`IsDebtPath`、`discount`、`SeqBounded`）。
+対応する Lean の定義の名前は、`IsDebtPath`、`discount`、`SeqBounded` である。
 
 ## 定理
 
@@ -75,7 +75,7 @@ GitHub の CI（自動検査、設定は [`.github/workflows/ci.yml`](.github/wo
    確認には `lake comparator` を使う（設定は [`comparator.json`](comparator.json)）。
 4. プロジェクト全体の証明を、Lean のカーネル（証明を最終的に検査する小さな核の部分）が受理すること。
    確認には `lake check` を使う。
-5. ブループリントに書いた Lean の名前が、すべて実在すること。確認には `checkdecls` を使う。
+5. ブループリントに書いた Lean の名前が、すべて実在すること。確認には `checkdecls` を使う（[`CheckDecls.lean`](CheckDecls.lean)）。
    あわせて、ブループリントと API 文書を生成する。
 
 3 と 4 により、`Challenge.lean` の主張が正しいことは、証明の中身を読まなくても確かめられる。
@@ -147,13 +147,15 @@ Mathlib では、数学では定義されない演算にも、便宜上の値を
 各定理と文献との対応、文献からの変更点は、[`MainTheorems.lean`](DebtDynamics/MainTheorems.lean) の各定理の説明（docstring）に書いた。
 主な文献は次の四つである。
 
-- J. D. Hamilton and M. A. Flavin, "On the Limitations of Government Borrowing: A Framework for
+- [HF86] J. D. Hamilton and M. A. Flavin, "On the Limitations of Government Borrowing: A Framework for
   Empirical Testing", American Economic Review 76(4), 1986, 808-819.
-- H. Bohn, "The Sustainability of Budget Deficits in a Stochastic Economy",
+- [Boh95] H. Bohn, "The Sustainability of Budget Deficits in a Stochastic Economy",
   Journal of Money, Credit and Banking 27(1), 1995, 257-271.
-- J. Escolano, "A Practical Guide to Public Debt Dynamics, Fiscal Sustainability, and Cyclical
+- [Esc10] J. Escolano, "A Practical Guide to Public Debt Dynamics, Fiscal Sustainability, and Cyclical
   Adjustment of Budgetary Aggregates", IMF Technical Notes and Manuals 10/02, 2010.
-- O. Blanchard, "Public Debt and Low Interest Rates", American Economic Review 109(4), 2019, 1197-1229.
+- [Bla19] O. Blanchard, "Public Debt and Low Interest Rates", American Economic Review 109(4), 2019, 1197-1229.
+
+[Boh95] と異なり、このモデルは確率的でなく、確率的な割引因子を持たない。
 
 ## 関連する取り組み
 
