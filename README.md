@@ -22,7 +22,9 @@ condition holds, and whether it determines today's debt, depending on the sign o
 Discrete time `t = 0, 1, 2, ...`:
 
 - `b t`: government debt / GDP; `s t`: primary surplus / GDP;
-- `a = (1 + r) / (1 + g)`: interest-growth factor;
+- `a = (1 + r) / (1 + g)`: the factor by which debt grows through interest, `1 + r`, divided by
+  the factor by which GDP grows, `1 + g`; `a > 1`, `a < 1`, `a = 1` correspond to `r > g`,
+  `r < g`, `r = g`;
 - law of motion `b (t+1) = a * b t - s (t+1)`, with `b 0` arbitrary (`IsDebtPath`);
 - discount factor `q t = a ^ (-t)` (`discount`);
 - bounded: `∃ M, ∀ t, |x t| ≤ M` (`SeqBounded`);
