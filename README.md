@@ -218,8 +218,9 @@ lake env lean scripts/Axioms.lean
 ## License and citation
 
 The license is Apache-2.0 ([LICENSE](LICENSE)). How to cite is described in [CITATION.cff](CITATION.cff).
-This repository is archived on Zenodo, with the following two DOIs.
+This repository is archived on Zenodo, with the following DOIs.
 
 - [10.5281/zenodo.24735048](https://doi.org/10.5281/zenodo.24735048): the DOI common to all versions,
   which always points to the latest version.
 - [10.5281/zenodo.24735049](https://doi.org/10.5281/zenodo.24735049): the DOI specific to v0.1.0.
+- [10.5281/zenodo.25432863](https://doi.org/10.5281/zenodo.25432863): the DOI specific to v0.1.1.
