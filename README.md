@@ -65,6 +65,16 @@ Continuous integration ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) 
 
 `lake comparator` and `lake check` need `bubblewrap` and run on Linux.
 
+## How this was made
+
+- The author (gamishi) specified the content of the theorems (the model, T1-T4 and the
+  time-varying extensions) and the verification requirements.
+- The Lean statements and proofs, the CI configuration, the blueprint and the READMEs were
+  written by Claude Code (Anthropic), an AI coding agent.
+- The author checked that the Lean statements say what was intended and decided to publish.
+- Correctness of the proofs is checked mechanically by the pipeline above. The work has not
+  been reviewed by a human expert.
+
 ## Junk values
 
 Mathlib totalizes some operations (for example `x / 0 = 0`, `0⁻¹ = 0`). The statements do not
