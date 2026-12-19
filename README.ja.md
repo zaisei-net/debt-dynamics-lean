@@ -66,17 +66,21 @@
 
 ## 検証の仕組み
 
-CI（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）では、次のことを毎回確かめている。
+GitHub の CI（自動検査、設定は [`.github/workflows/ci.yml`](.github/workflows/ci.yml)）が、変更のたびに次の五つを確かめる。
 
-1. `lake build` が通り、ライブラリに `sorry` がないことを確かめる。
-2. 主要な11の定理について `#print axioms`（[`scripts/Axioms.lean`](scripts/Axioms.lean)）を実行し、
-   依存する公理が `propext`、`Classical.choice`、`Quot.sound` だけであることを確かめる。
-3. `lake comparator`（設定は [`comparator.json`](comparator.json)）を実行し、ライブラリが
-   `Challenge.lean` の主張とまったく同じ主張を上の公理だけで証明していること、カーネルがその証明を受理することを確かめる。
-   このため読者は、`Challenge.lean` と定義のファイルを読めば足り、証明の中身を信用する必要はない。
-4. `lake check` を実行し、プロジェクト全体をカーネルで再検査する。
-5. ブループリントをビルドし（ブループリントに書いた Lean の名前がすべて実在することを
-   `checkdecls` で確かめる）、API 文書を生成する。
+1. ライブラリがビルドでき、`sorry`（証明を省いた箇所の印）が残っていないこと。
+2. 主要な11の定理が依存する公理が、Lean の標準の三つ（`propext`、`Classical.choice`、`Quot.sound`）
+   だけであること。確認には `#print axioms` を使う（[`scripts/Axioms.lean`](scripts/Axioms.lean)）。
+3. ライブラリの定理が、`Challenge.lean` の主張とまったく同じ主張を、上の公理だけで証明していること。
+   確認には `lake comparator` を使う（設定は [`comparator.json`](comparator.json)）。
+4. プロジェクト全体の証明を、Lean のカーネル（証明を最終的に検査する小さな核の部分）が受理すること。
+   確認には `lake check` を使う。
+5. ブループリントに書いた Lean の名前が、すべて実在すること。確認には `checkdecls` を使う。
+   あわせて、ブループリントと API 文書を生成する。
+
+3 と 4 により、`Challenge.lean` の主張が正しいことは、証明の中身を読まなくても確かめられる。
+ただしこれは、Lean のカーネルと、主張が使う Mathlib の定義を信頼することが前提である。
+`lake comparator` と `lake check` は bubblewrap を使うので、Linux でしか動かない。
 
 ## 作成の過程
 
