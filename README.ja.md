@@ -197,5 +197,7 @@ lake env lean scripts/Axioms.lean
 ## ライセンスと引用
 
 ライセンスは Apache-2.0 である（[LICENSE](LICENSE)）。引用の仕方は [CITATION.cff](CITATION.cff) に書いている。
-Zenodo に保存しており、DOI は [10.5281/zenodo.24735048](https://doi.org/10.5281/zenodo.24735048) である
-（全版共通。v0.1.0 の DOI は [10.5281/zenodo.24735049](https://doi.org/10.5281/zenodo.24735049) である）。
+このリポジトリは Zenodo に保存している。DOI は次の二つである。
+
+- [10.5281/zenodo.24735048](https://doi.org/10.5281/zenodo.24735048)：すべての版に共通する DOI であり、常に最新の版を指す。
+- [10.5281/zenodo.24735049](https://doi.org/10.5281/zenodo.24735049)：v0.1.0 に固有の DOI である。
