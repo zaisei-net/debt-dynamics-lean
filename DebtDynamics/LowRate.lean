@@ -12,10 +12,10 @@ With `0 < a < 1` and `s t = c`, the steady state is `b* = -c / (1 - a)` and
 Moreover `q t * b t = a^(-t) * b* + (b 0 - b*)`; if `c ≠ 0` then `b* ≠ 0` and
 `a^(-t) → ∞`, so `q t * b t` does not tend to `0`.
 
-金利が成長率を下回る場合、黒字一定（T3）
+金利が成長率を下回り、黒字が一定の場合（T3）を扱う。
 
 `0 < a < 1`、`s t = c`（一定）のとき、定常値 `b* = -c / (1 - a)` を使うと
-`b t = b* + a^t * (b 0 - b*)`。ここから収束と有界性が従う。
+`b t = b* + a^t * (b 0 - b*)` となる。ここから収束と有界性が従う。
 さらに `q t * b t = a^(-t) * b* + (b 0 - b*)` なので、`b* ≠ 0`（`c ≠ 0`）なら
 `a^(-t) → ∞` により `q t * b t` は0に収束しない。
 -/

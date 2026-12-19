@@ -7,7 +7,7 @@ public import DebtDynamics.Defs
 
 `q t * b t = b 0 - Σ_{k=1}^{t} q k * s k`: an accounting identity, valid whatever the sign of `r - g`.
 
-現在価値の恒等式。`r` と `g` の大小によらない会計恒等式。
+現在価値の恒等式を示す。これは `r` と `g` の大小によらない会計恒等式である。
 -/
 
 @[expose] public section

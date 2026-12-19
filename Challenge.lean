@@ -8,15 +8,15 @@ public import Mathlib.Tactic.TFAE
 # Challenge: the main statements, without proofs
 
 This file contains only the statements of the main theorems, each proved by `sorry`.
-It is the file a reader has to trust: `lake comparator` (see `comparator.json`) checks that
+Together with the definition files below, it contains the statements without proofs. `lake comparator` (see `comparator.json`) checks that
 `DebtDynamics.MainTheorems` proves exactly these statements, using only the axioms
 `propext`, `Quot.sound` and `Classical.choice`, and that the proofs are accepted by the kernel.
 The definitions used here (`IsDebtPath`, `discount`, `IsDebtPathVar`, `discountVar`,
 `SeqBounded`) are in `DebtDynamics/Defs.lean` and `DebtDynamics/Math/SeqBounded.lean`.
 Explanations and references are in the docstrings of `DebtDynamics.MainTheorems`.
 
-主要定理の主張だけを置いたファイル（証明はすべて sorry）。読者が信用すべきなのはこのファイルと
-定義のファイルだけで、証明が同じ主張を標準の公理だけで示していることは `lake comparator` が照合する。
+このファイルには、主要定理の主張だけを置いた（証明はすべて sorry である）。主張（証明を除いたもの）は、
+このファイルと定義のファイルにある。証明が同じ主張を標準の公理だけで示していることは、`lake comparator` が照合する。
 -/
 
 @[expose] public section

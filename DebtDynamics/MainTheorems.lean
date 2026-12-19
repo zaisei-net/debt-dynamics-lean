@@ -12,11 +12,19 @@ The statements below are the ones checked against `Challenge.lean` by `lake comp
 (see `comparator.json`). Each docstring gives the economic reading, the literature it
 corresponds to, and how the formal statement deviates from it.
 
-以下が主要定理。`Challenge.lean`（主張だけのファイル）と同じ主張であることを
+以下が主要定理である。`Challenge.lean`（主張だけのファイル）と同じ主張であることを
 `lake comparator` で機械的に照合する。各定理の docstring に、経済学上の意味、
 対応する文献、文献からの変更点を書く。
 
-## Model
+## Main statements
+
+* `T1_pv_identity`: present-value identity (any `a > 0`).
+* `T2_summable`, `T2_tfae`, `T2_diverge`: the case `r > g` (`a > 1`).
+* `T3_converge`, `T3_no_transversality`: the case `r < g` (`0 < a < 1`) with a constant surplus.
+* `T4_formula`, `T4_bounded_iff`: the case `r = g` (`a = 1`).
+* `T1var_pv_identity`, `T2var_tfae`, `T2var_diverge`: a time-varying factor `a t`.
+
+## Notation
 
 * `b t`: government debt / GDP; `s t`: primary surplus / GDP;
   `a = (1 + r) / (1 + g)`: growth factor of debt through interest over growth factor of GDP.
@@ -26,6 +34,15 @@ corresponds to, and how the formal statement deviates from it.
 * Transversality (no-Ponzi) condition: `q t * b t → 0`.
 * Intertemporal budget constraint: `b 0 = Σ_{k≥1} q k * s k`, stated with `HasSum`
   (the series converges and its sum is `b 0`).
+
+## Implementation notes (deviations from the literature)
+
+* Deterministic: `a`, `s`, `b` are real sequences, no uncertainty (unlike [Boh95]).
+* Linear law of motion: the interest rate does not depend on the debt level.
+* Ratios to GDP, with a single factor `a = (1 + r)/(1 + g)`; which empirical `r` and `g`
+  this factor corresponds to is outside the formalization.
+* Transversality is a property of the sequence `q t * b t`; it is not derived from
+  household optimization or an equilibrium condition.
 
 ## References
 
@@ -38,14 +55,10 @@ corresponds to, and how the formal statement deviates from it.
 * [Bla19] O. Blanchard, "Public Debt and Low Interest Rates", American Economic Review 109(4),
   2019, 1197-1229.
 
-## Common deviations from the literature
+## Tags
 
-* Deterministic: `a`, `s`, `b` are real sequences, no uncertainty (unlike [Boh95]).
-* Linear law of motion: the interest rate does not depend on the debt level.
-* Ratios to GDP, with a single factor `a = (1 + r)/(1 + g)`; which empirical `r` and `g`
-  this factor corresponds to is outside the formalization.
-* Transversality is a property of the sequence `q t * b t`; it is not derived from
-  household optimization or an equilibrium condition.
+government debt, fiscal sustainability, transversality condition, no-Ponzi condition,
+intertemporal budget constraint, interest rate-growth differential
 -/
 
 @[expose] public section
@@ -63,7 +76,7 @@ open Filter Topology
 The present value of period-`t` debt equals initial debt minus the present value of
 the surpluses of periods `1, …, t`. An accounting identity, whatever the sign of `r - g`.
 
-第 `t` 期の債務の現在価値は、初期債務から第1〜`t` 期の黒字の現在価値を引いたもの。
+第 `t` 期の債務の現在価値は、初期債務から第1〜`t` 期の黒字の現在価値を引いたものに等しい。
 
 Literature: the standard accumulation identity behind the intertemporal budget
 constraint, e.g. [HF86], [Esc10]. -/
@@ -95,7 +108,7 @@ So when `r > g` transversality is not an extra assumption: it says the same thin
 "the debt ratio does not explode", and it pins down today's debt as the present value
 of future surpluses.
 
-`r > g` では、(i) 債務比率が有界、(ii) 横断性条件、(iii) 異時点間の予算制約、の3つは同値。
+`r > g` では、(i) 債務比率が有界であること、(ii) 横断性条件、(iii) 異時点間の予算制約の三つは同値である。
 
 Literature: (ii) ⇔ (iii) is the classical equivalence between the no-Ponzi condition and the
 intertemporal budget constraint ([HF86], [Esc10]). The equivalence with (i) under
@@ -170,7 +183,7 @@ theorem T4_formula {s b : ℕ → ℝ} (hb : IsDebtPath 1 s b) (t : ℕ) :
 partial sums `t ↦ Σ_{k=1}^{t} s k` of the surpluses are bounded: surpluses and deficits
 must offset each other in the long run.
 
-`r = g` では、債務比率が有界であることと、黒字の累積が有界であることは同値。 -/
+`r = g` では、債務比率が有界であることと、黒字の累積が有界であることは同値である。 -/
 theorem T4_bounded_iff {s b : ℕ → ℝ} (hb : IsDebtPath 1 s b) :
     SeqBounded b ↔ SeqBounded (fun t => ∑ k ∈ Finset.Icc 1 t, s k) := by
   exact equal_rate_bounded_iff hb
@@ -191,7 +204,7 @@ theorem T1var_pv_identity {a : ℕ → ℝ} (ha : ∀ t, 0 < a t) {s b : ℕ →
 transversality and the intertemporal budget constraint are equivalent, as in `T2_tfae`.
 No upper bound on `a t` is assumed.
 
-一様に `r > g`（`a t ≥ c > 1`）なら、時間依存の場合も T2 と同じ同値が成り立つ。
+一様に `r > g`（`a t ≥ c > 1`）なら、時間依存の場合も `T2_tfae` と同じ同値が成り立つ。
 
 Deviation: the case `a t > 1` with `a t → 1` (non-uniform `r > g`) is not covered. -/
 theorem T2var_tfae {a : ℕ → ℝ} {c : ℝ} (hc : 1 < c) (ha : ∀ t, c ≤ a t) {s b : ℕ → ℝ}

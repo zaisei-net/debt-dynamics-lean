@@ -8,7 +8,7 @@ public import DebtDynamics.Identity
 With `a = 1` every discount factor is `1`, so the identity (T1) reads
 `b t = b 0 - Σ_{k=1}^{t} s k`.
 
-金利と成長率が等しい場合（T4）
+金利と成長率が等しい場合（T4）を扱う。
 
 `a = 1` では割引因子がすべて1なので、恒等式（T1）がそのまま
 `b t = b 0 - Σ_{k=1}^{t} s k` になる。

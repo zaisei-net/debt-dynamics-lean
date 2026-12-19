@@ -16,9 +16,10 @@ Discrete time `t = 0, 1, 2, …`.
 The debt ratio follows `b (t+1) = a * b t - s (t+1)`. The discount factor is
 `q t = a ^ (-t)`, so `q t * b t` is the present value of period-`t` debt.
 
-離散時間で、`b t` は債務残高の対 GDP 比、`s t` はプライマリー黒字の対 GDP 比、
-`a = (1 + r) / (1 + g)` は、債務が利子で増える倍率 `1 + r` を、GDP が増える倍率 `1 + g` で割った値。債務比率は `b (t+1) = a * b t - s (t+1)` に従う。
-割引因子は `q t = a ^ (-t)` で、`q t * b t` は第 `t` 期の債務の現在価値。
+時間は離散である。`b t` は債務残高の対 GDP 比、`s t` はプライマリー黒字の対 GDP 比を表す。
+`a = (1 + r) / (1 + g)` は、債務が利子で増える倍率 `1 + r` を、GDP が増える倍率 `1 + g` で割った値である。
+債務比率は `b (t+1) = a * b t - s (t+1)` に従う。
+割引因子は `q t = a ^ (-t)` であり、`q t * b t` は第 `t` 期の債務の現在価値を表す。
 -/
 
 @[expose] public section
@@ -31,21 +32,21 @@ given the factor `a = (1 + r) / (1 + g)` and the primary surplus ratios `s`.
 The initial debt `b 0` is free. (`s 0` never enters.)
 
 債務比率の経路 `b` が、`a = (1 + r) / (1 + g)` と黒字比率 `s` のもとで推移式
-`b (t+1) = a * b t - s (t+1)` を毎期満たすこと。初期債務 `b 0` は自由に与えられる。 -/
+`b (t+1) = a * b t - s (t+1)` を毎期満たすことを表す。初期債務 `b 0` は自由に与えられる。 -/
 def IsDebtPath (a : ℝ) (s b : ℕ → ℝ) : Prop :=
   ∀ t : ℕ, b (t + 1) = a * b t - s (t + 1)
 
 /-- The discount factor `q t = a ^ (-t)`: it converts a period-`t` value into a period-0
 present value. It decreases in `t` when `a > 1` (`r > g`) and increases when `a < 1` (`r < g`).
 
-割引因子 `q t = a ^ (-t)`。第 `t` 期の値を第0期の現在価値に引き直す係数。 -/
+割引因子 `q t = a ^ (-t)` を表す。第 `t` 期の値を第0期の現在価値に引き直す係数である。 -/
 noncomputable def discount (a : ℝ) (t : ℕ) : ℝ := (a ^ t)⁻¹
 
 /-- Law of motion with a time-varying factor
 `a t = (1 + r_t) / (1 + g_t)` (the factor from period `t` to `t+1`):
 `b (t+1) = a t * b t - s (t+1)`.
 
-`a` が時間に依存する場合の推移式。 -/
+`a` が時間に依存する場合の推移式を表す。 -/
 def IsDebtPathVar (a s b : ℕ → ℝ) : Prop :=
   ∀ t : ℕ, b (t + 1) = a t * b t - s (t + 1)
 

@@ -20,14 +20,14 @@ Outline of the proof:
    `|b t| ≤ Σ_j M c^(-(j+1))`, a bound independent of `t`.
 6. If `b` is unbounded, then `b 0 - S ≠ 0` and `|b t| ≥ c^t * |q t * b t| → ∞`.
 
-金利が成長率を一様に上回る場合。証明の流れ：
+金利が成長率を一様に上回る場合を扱う。証明の流れは次のとおりである。
 1. `q t ≤ c^(-t)` から、黒字の現在価値の級数 `S = Σ_{k≥1} q k * s k` は絶対収束する。
 2. 恒等式（T1'）から `q t * b t → b 0 - S`。
-3. よって横断性条件 `q t * b t → 0` と `b 0 = S` は同値。
-4. 有界なら `|q t * b t| ≤ B c^(-t) → 0`。
-5. 逆に横断性条件が成り立つなら、第 `t` 期から始まる経路にも横断性条件が成り立つので
-   `b t = Σ_{j≥1}（第 t 期から見た割引因子）* s (t+j)`、よって `|b t| ≤ Σ M c^(-(j+1))`（`t` によらない）。
-6. 有界でなければ `b 0 - S ≠ 0` で、`|b t| ≥ c^t * |q t * b t| → ∞`。
+3. よって横断性条件 `q t * b t → 0` と `b 0 = S` は同値である。
+4. 有界なら `|q t * b t| ≤ B c^(-t) → 0` が成り立つ。
+5. 逆に横断性条件が成り立つなら、第 `t` 期から始まる経路にも横断性条件が成り立つ。したがって
+   `b t = Σ_{j≥1}（第 t 期から見た割引因子）* s (t+j)` であり、`|b t| ≤ Σ M c^(-(j+1))`（`t` によらない）が成り立つ。
+6. 有界でなければ `b 0 - S ≠ 0` であり、`|b t| ≥ c^t * |q t * b t| → ∞` となる。
 -/
 
 @[expose] public section
@@ -139,7 +139,7 @@ theorem bounded_of_transversality (hc : 1 < c) (ha : ∀ t, c ≤ a t) {s b : �
     (h0 : Tendsto (fun t => discountVar a t * b t) atTop (𝓝 0)) :
     SeqBounded b := by
   refine ⟨∑' k : ℕ, M * c⁻¹ ^ (k + 1), fun t => ?_⟩
-  -- 第 `t` 期から始まる経路
+  -- 第 `t` 期から始まる経路を考える。
   have ha' : ∀ j, c ≤ a (t + j) := fun j => ha (t + j)
   have hM' : ∀ j, |s (t + j)| ≤ M := fun j => hM (t + j)
   have hb' : IsDebtPathVar (fun j => a (t + j)) (fun j => s (t + j)) (fun j => b (t + j)) :=
