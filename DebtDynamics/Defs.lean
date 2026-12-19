@@ -10,14 +10,14 @@ public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 Discrete time `t = 0, 1, 2, …`.
 * `b t`: government debt as a ratio to GDP (negative means net assets).
 * `s t`: primary surplus as a ratio to GDP in period `t` (negative means deficit).
-* `a = (1 + r) / (1 + g)`: the interest-growth factor, built from the interest rate `r`
-  and the growth rate `g`.
+* `a = (1 + r) / (1 + g)`: the factor by which debt grows through interest, `1 + r`, divided by
+  the factor by which GDP grows, `1 + g` (`r` is the interest rate, `g` the growth rate).
 
 The debt ratio follows `b (t+1) = a * b t - s (t+1)`. The discount factor is
 `q t = a ^ (-t)`, so `q t * b t` is the present value of period-`t` debt.
 
 離散時間で、`b t` は債務残高の対 GDP 比、`s t` はプライマリー黒字の対 GDP 比、
-`a = (1 + r) / (1 + g)` は利子・成長比。債務比率は `b (t+1) = a * b t - s (t+1)` に従う。
+`a = (1 + r) / (1 + g)` は、債務が利子で増える倍率 `1 + r` を、GDP が増える倍率 `1 + g` で割った値。債務比率は `b (t+1) = a * b t - s (t+1)` に従う。
 割引因子は `q t = a ^ (-t)` で、`q t * b t` は第 `t` 期の債務の現在価値。
 -/
 
@@ -27,10 +27,10 @@ The debt ratio follows `b (t+1) = a * b t - s (t+1)`. The discount factor is
 namespace DebtDynamics
 
 /-- The debt path `b` satisfies the law of motion `b (t+1) = a * b t - s (t+1)` in every period,
-given the interest-growth factor `a` and the primary surplus ratios `s`.
+given the factor `a = (1 + r) / (1 + g)` and the primary surplus ratios `s`.
 The initial debt `b 0` is free. (`s 0` never enters.)
 
-債務比率の経路 `b` が、利子・成長比 `a` と黒字比率 `s` のもとで推移式
+債務比率の経路 `b` が、`a = (1 + r) / (1 + g)` と黒字比率 `s` のもとで推移式
 `b (t+1) = a * b t - s (t+1)` を毎期満たすこと。初期債務 `b 0` は自由に与えられる。 -/
 def IsDebtPath (a : ℝ) (s b : ℕ → ℝ) : Prop :=
   ∀ t : ℕ, b (t + 1) = a * b t - s (t + 1)
@@ -41,11 +41,11 @@ present value. It decreases in `t` when `a > 1` (`r > g`) and increases when `a 
 割引因子 `q t = a ^ (-t)`。第 `t` 期の値を第0期の現在価値に引き直す係数。 -/
 noncomputable def discount (a : ℝ) (t : ℕ) : ℝ := (a ^ t)⁻¹
 
-/-- Law of motion with a time-varying interest-growth factor
+/-- Law of motion with a time-varying factor
 `a t = (1 + r_t) / (1 + g_t)` (the factor from period `t` to `t+1`):
 `b (t+1) = a t * b t - s (t+1)`.
 
-時間に依存する利子・成長比のもとでの推移式。 -/
+`a` が時間に依存する場合の推移式。 -/
 def IsDebtPathVar (a s b : ℕ → ℝ) : Prop :=
   ∀ t : ℕ, b (t + 1) = a t * b t - s (t + 1)
 

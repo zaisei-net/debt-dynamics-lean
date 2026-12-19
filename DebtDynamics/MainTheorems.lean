@@ -19,7 +19,7 @@ corresponds to, and how the formal statement deviates from it.
 ## Model
 
 * `b t`: government debt / GDP; `s t`: primary surplus / GDP;
-  `a = (1 + r) / (1 + g)`: interest-growth factor.
+  `a = (1 + r) / (1 + g)`: growth factor of debt through interest over growth factor of GDP.
 * Law of motion `b (t+1) = a * b t - s (t+1)` (`IsDebtPath`), with `b 0` free.
 * Discount factor `q t = a ^ (-t)` (`discount`).
 * "Bounded" means `∃ M, ∀ t, |x t| ≤ M` (`SeqBounded`).
@@ -175,12 +175,12 @@ theorem T4_bounded_iff {s b : ℕ → ℝ} (hb : IsDebtPath 1 s b) :
     SeqBounded b ↔ SeqBounded (fun t => ∑ k ∈ Finset.Icc 1 t, s k) := by
   exact equal_rate_bounded_iff hb
 
-/-! ## Extensions: time-varying interest-growth factor -/
+/-! ## Extensions: time-varying factor `a t` -/
 
 /-- **T1' (present-value identity, time-varying factor).** If `a t > 0` for all `t`, then
 `q t * b t = b 0 - Σ_{k=1}^{t} q k * s k` with `q t = 1 / (a 0 ⋯ a (t-1))`.
 
-利子・成長比が毎期変わっても、現在価値の恒等式は成り立つ。 -/
+`a` が毎期変わっても、現在価値の恒等式は成り立つ。 -/
 theorem T1var_pv_identity {a : ℕ → ℝ} (ha : ∀ t, 0 < a t) {s b : ℕ → ℝ}
     (hb : IsDebtPathVar a s b) (t : ℕ) :
     discountVar a t * b t = b 0 - ∑ k ∈ Finset.Icc 1 t, discountVar a k * s k := by

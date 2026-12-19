@@ -32,7 +32,8 @@ from optimization or equilibrium.
   \label{def:debt-path}
   \lean{DebtDynamics.IsDebtPath}
   \leanok
-  Let $a=(1+r)/(1+g)$ be the interest-growth factor and $(s_t)$ the primary surplus as a
+  Let $a=(1+r)/(1+g)$ (the factor by which debt grows through interest divided by the
+  factor by which GDP grows), and let $(s_t)$ be the primary surplus as a
   ratio to GDP. A sequence $(b_t)$ of debt ratios is a \emph{debt path} if
   $b_{t+1} = a\, b_t - s_{t+1}$ for all $t\ge 0$. The initial debt $b_0$ is arbitrary.
 \end{definition}
