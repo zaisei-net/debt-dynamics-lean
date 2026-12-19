@@ -180,6 +180,18 @@ Lean による経済学と金融の形式化には、次のものがある。
 - MathEconLib、econlib、EconCSLib（二つ）の全ファイルの語句の検索
 - 証明支援系（Lean、Coq、Isabelle）による政府債務の形式化のウェブ検索
 
+## ビルド
+
+Lean は `v4.36.0`、Mathlib は `v4.36.0` を使う。版は `lean-toolchain`、`lakefile.toml`、`lake-manifest.json` で固定している。
+次のコマンドを順に実行する。1行目は、Mathlib のビルド済みのファイルを取得する。2行目は、ライブラリをビルドする。
+3行目は、主要な定理が依存する公理を表示する。
+
+```sh
+lake exe cache get
+lake build
+lake env lean scripts/Axioms.lean
+```
+
 ## ライセンスと引用
 
 ライセンスは Apache-2.0 である（[LICENSE](LICENSE)）。引用の仕方は [CITATION.cff](CITATION.cff) に書いている。
