@@ -181,6 +181,9 @@ Lean formalizations of economics and finance include the following.
   focus is microeconomics.
 - geometrikz/econlib formalizes a broad range of micro- and macroeconomic theory. It treats
   transversality in household and planner optimization problems, Ricardian equivalence and tax smoothing.
+- LeanEconomics/LeanEconomics formalizes macroeconomic models (dynamic programming, the Krusell-Smith model,
+  Diamond's overlapping-generations model, consumption-saving models). It treats transversality in household
+  optimization problems. The dynamic programming part of MathEconLib was ported from it.
 - formal-applied-math/formal-mathfin shows, for firm valuation by stochastic discounted cash flows,
   that transversality is equivalent to convergence of the infinite sum. This is structurally close to the
   equivalence between transversality and the intertemporal budget constraint in this repository. Its object,
@@ -196,7 +199,8 @@ This does not guarantee completeness. We searched the following.
 
 - GitHub Lean code (transversality, no-Ponzi, government debt, public debt, debt ratio,
   fiscal sustainability, intertemporal budget, budget constraint)
-- All files of MathEconLib, econlib and the two EconCSLib projects, by keyword
+- All files of MathEconLib, econlib and the two EconCSLib projects, by keyword. LeanEconomics was searched
+  in the same way on 2026-12-20.
 - The web, for formalizations of government debt in proof assistants (Lean, Coq, Isabelle)
 
 ## Building

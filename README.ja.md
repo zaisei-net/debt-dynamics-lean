@@ -165,6 +165,8 @@ Lean による経済学と金融の形式化には、次のものがある。
   現在の対象はミクロ経済学が中心である。
 - geometrikz/econlib は、ミクロ経済学とマクロ経済学の理論を広く形式化している。
   家計や計画者の最適化問題での横断性条件、リカードの等価定理、課税平準化を扱う。
+- LeanEconomics/LeanEconomics は、マクロ経済学の模型（動的計画法、Krusell–Smith 模型、Diamond の世代重複模型、
+  消費・貯蓄の模型）を形式化している。家計の最適化問題での横断性条件を扱う。MathEconLib の動的計画法の部分は、ここから移植された。
 - formal-applied-math/formal-mathfin は、確率的な割引キャッシュフローによる企業価値の評価で、
   横断性条件と無限和の収束が同値であることを示している。このリポジトリの、横断性条件と
   異時点間の予算制約の同値に構造が近い。ただし対象は企業価値である。
@@ -178,7 +180,7 @@ Lean による経済学と金融の形式化には、次のものがある。
 
 - GitHub の Lean のコードの検索（transversality、no-Ponzi、government debt、public debt、
   debt ratio、fiscal sustainability、intertemporal budget、budget constraint）
-- MathEconLib、econlib、EconCSLib（二つ）の全ファイルの語句の検索
+- MathEconLib、econlib、EconCSLib（二つ）の全ファイルの語句の検索。LeanEconomics は 2026-12-20 に同じ方法で調べた。
 - 証明支援系（Lean、Coq、Isabelle）による政府債務の形式化のウェブ検索
 
 ## ビルド
