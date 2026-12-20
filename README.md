@@ -55,7 +55,7 @@ The names of the corresponding Lean definitions are `IsDebtPath`, `discount` and
 | `T4_formula` | `a = 1` | `b t = b 0 - Σ_{k=1}^{t} s k`. |
 | `T4_bounded_iff` | `a = 1` | `b` is bounded if and only if the partial sums `Σ_{k=1}^{t} s k` are bounded. |
 | `T1var_pv_identity` | `a t > 0` for all `t` | When `a` varies over time, the same identity as `T1_pv_identity` holds. The discount factor is `q t = 1 / (a 0 ⋯ a (t-1))`. |
-| `T2var_tfae` | there is `c > 1` with `a t ≥ c` for all `t`, `s` bounded | When `a` varies over time, the equivalence of `T2_tfae` holds. No upper bound is imposed on `a t`. |
+| `T2var_tfae` | there is `c > 1` with `a t ≥ c` for all `t`, `s` bounded | When `a` varies over time, the equivalence of `T2_tfae` holds. `a t` may be unbounded above. |
 | `T2var_diverge` | same, `b` unbounded | When `a` varies over time, `\|b t\|` diverges to infinity. |
 
 ### What the theorems mean
@@ -98,8 +98,8 @@ This presupposes trust in the Lean kernel and in the Mathlib definitions that th
   the blueprint and the first draft of the READMEs.
 - The author checked that the Lean statements match the intended mathematical content, edited the text
   of the READMEs, and decided to publish.
-- The correctness of the proofs is checked mechanically by the pipeline above. The work has not been
-  reviewed by a human expert.
+- The correctness of the proofs is checked mechanically by the pipeline above. Note that the work has
+  not been reviewed by experts.
 
 ## Division by zero and similar operations
 
@@ -113,7 +113,7 @@ on junk values, for the following reasons.
   of 0 appears.
 - The steady state `-c / (1 - a)` appears only in theorems that assume `a < 1`. Hence no division by 0 appears.
 - Infinite sums are written in forms that include convergence in the statement (`HasSum`, `Summable`).
-  Mathlib's infinite-sum notation `∑'` assigns 0 to a divergent series, so it is not used on its own.
+  Mathlib's infinite-sum notation `∑'` assigns 0 to a divergent series, so where it is used, convergence is part of the statement.
 
 ## Assumptions of the model
 
@@ -178,18 +178,17 @@ Unlike [Boh95], the model is deterministic and has no stochastic discount factor
 Lean formalizations of economics and finance include the following.
 
 - MathEconLib (matheconlib/matheconlib) aims to be a shared library for economics. Its current
-  focus is microeconomics, and we found no files on government debt.
+  focus is microeconomics.
 - geometrikz/econlib formalizes a broad range of micro- and macroeconomic theory. It treats
-  transversality in household and planner optimization problems, Ricardian equivalence and tax smoothing,
-  but not the dynamics of the government debt ratio or the relation between `r` and `g`.
+  transversality in household and planner optimization problems, Ricardian equivalence and tax smoothing.
 - formal-applied-math/formal-mathfin shows, for firm valuation by stochastic discounted cash flows,
   that transversality is equivalent to convergence of the infinite sum. This is structurally close to the
   equivalence between transversality and the intertemporal budget constraint in this repository. Its object,
-  however, is firm value, and it does not treat the difference between `r > g` and `r < g`.
+  however, is firm value.
 - marcodelpin/tollens checks, in integer arithmetic, the conditions under which the debt ratio rises after
-  a spending cut. It does not treat dynamics.
+  a spending cut.
 - Two projects are named EconCSLib (gametheoryinlean/EconCSLib, and nikhgarg/EconCSLib, renamed
-  AppliedModelingLib). Neither treats government debt.
+  AppliedModelingLib). Both address the boundary between economics and computer science.
 
 In a renewed search on 2026-12-19, we found no formalization other than this repository, for the
 government debt ratio, of the equivalences above or of the failure of transversality when `r < g`.
