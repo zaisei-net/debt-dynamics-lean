@@ -161,6 +161,11 @@ Mathlib では、数学では定義されない演算にも、便宜上の値を
 
 Lean による経済学と金融の形式化には、次のものがある。
 
+- LeanEconomics/MonetaryEconomics は、Cochrane『The Fiscal Theory of the Price Level』（2023）を章ごとに形式化している。
+  その第6章の部分（`Cochrane/FiscalConstraints/FiscalConstraints/RvsG.lean`、2026-10-20 公開）は、債務比率の推移式について、
+  `r > g` で有界な解が一意で黒字の現在価値に等しいこと、横断性条件がそれと同値であること、`r < g` と `r = g` の場合を、
+  連続時間と離散時間の両方で証明している。名目債務による物価の決定と、確率的な黒字の場合も扱う。
+  このリポジトリの `a` が一定の場合の結果（T2、T3、T4）は、その離散時間版と実質的に同じである。
 - MathEconLib（matheconlib/matheconlib）は、経済学のための共有ライブラリを目指している。
   現在の対象はミクロ経済学が中心である。
 - geometrikz/econlib は、ミクロ経済学とマクロ経済学の理論を広く形式化している。
@@ -174,13 +179,21 @@ Lean による経済学と金融の形式化には、次のものがある。
 - EconCSLib という名前のプロジェクトは二つある（gametheoryinlean/EconCSLib と、
   AppliedModelingLib に改名した nikhgarg/EconCSLib）。どちらも、経済学と計算機科学の境界領域を対象にしている。
 
-2026-12-19 に改めて調べた範囲では、政府債務比率について、上記の同値関係と、`r < g` での
-横断性条件の不成立を形式化したものは、このリポジトリのほかに見つからなかった。
-これは網羅を保証するものではない。調べたのは次のものである。
+このリポジトリの公開の時点では、上記の RvsG.lean を見落としていた。2026-12-20 に LeanEconomics の組織の
+すべてのリポジトリを調べて見つけた。比べた結果、このリポジトリに固有に残るのは次の三点であり、
+どれも数学として新しい内容ではない。定理ごとの対応は [docs/先行研究との対応.md](docs/先行研究との対応.md) にまとめた。
+
+- `a` が時間とともに変わる場合の離散時間の結果（T1var、T2var_tfae、T2var_diverge）
+- `r < g` で黒字が一定でゼロでないとき、横断性条件が成り立たないことの離散時間版（T3_no_transversality）。
+  RvsG.lean には連続時間版がある。
+- 有界性、横断性条件、異時点間の予算制約を一つの同値にまとめた形（T2_tfae）
+
+調べたのは次のものである。網羅を保証するものではない。
 
 - GitHub の Lean のコードの検索（transversality、no-Ponzi、government debt、public debt、
   debt ratio、fiscal sustainability、intertemporal budget、budget constraint）
 - MathEconLib、econlib、EconCSLib（二つ）の全ファイルの語句の検索。LeanEconomics は 2026-12-20 に同じ方法で調べた。
+- LeanEconomics の組織のすべてのリポジトリの clone と語句の検索（2026-12-20）
 - 証明支援系（Lean、Coq、Isabelle）による政府債務の形式化のウェブ検索
 
 ## ビルド

@@ -3,6 +3,22 @@
 All notable changes to this project are recorded in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.2] - 2026-12-20
+
+Documentation only. The Lean statements and proofs are unchanged from 0.1.1.
+
+### Fixed
+
+- Corrected the novelty statement in the READMEs. `Cochrane/FiscalConstraints/FiscalConstraints/RvsG.lean`
+  in LeanEconomics/MonetaryEconomics (Robert Kirkby, public since 2026-10-20) already proves the results of this
+  repository for constant `a` (T2, T3, T4) in discrete time, and much more. It was overlooked when this
+  repository was published. What remains specific here is listed in the READMEs; none of it is new mathematics.
+
+### Added
+
+- LeanEconomics/MonetaryEconomics in the related work of both READMEs.
+- `docs/prior-work-correspondence.md` and `docs/先行研究との対応.md`: theorem-by-theorem correspondence with RvsG.lean.
+
 ## [0.1.1] - 2026-12-20
 
 Documentation only. The Lean statements and proofs are unchanged from 0.1.0.

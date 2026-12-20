@@ -177,6 +177,12 @@ Unlike [Boh95], the model is deterministic and has no stochastic discount factor
 
 Lean formalizations of economics and finance include the following.
 
+- LeanEconomics/MonetaryEconomics formalizes Cochrane, *The Fiscal Theory of the Price Level* (2023), chapter by
+  chapter. Its Chapter 6 part (`Cochrane/FiscalConstraints/FiscalConstraints/RvsG.lean`, public since 2026-10-20)
+  proves, for the law of motion of the debt ratio, that when `r > g` the bounded solution is unique and equals the
+  present value of surpluses, that transversality is equivalent to this, and the cases `r < g` and `r = g`, in both
+  continuous and discrete time. It also treats price-level determination by nominal debt and stochastic surpluses.
+  The results of this repository for constant `a` (T2, T3, T4) are essentially the same as its discrete-time version.
 - MathEconLib (matheconlib/matheconlib) aims to be a shared library for economics. Its current
   focus is microeconomics.
 - geometrikz/econlib formalizes a broad range of micro- and macroeconomic theory. It treats
@@ -193,14 +199,24 @@ Lean formalizations of economics and finance include the following.
 - Two projects are named EconCSLib (gametheoryinlean/EconCSLib, and nikhgarg/EconCSLib, renamed
   AppliedModelingLib). Both address the boundary between economics and computer science.
 
-In a renewed search on 2026-12-19, we found no formalization other than this repository, for the
-government debt ratio, of the equivalences above or of the failure of transversality when `r < g`.
-This does not guarantee completeness. We searched the following.
+When this repository was published, we overlooked RvsG.lean above. We found it on 2026-12-20 by searching all
+repositories of the LeanEconomics organization. After comparing the two, what remains specific to this repository
+is the following three points, none of which is new mathematics. The theorem-by-theorem correspondence is in
+[docs/prior-work-correspondence.md](docs/prior-work-correspondence.md).
+
+- The discrete-time results for a time-varying `a` (T1var, T2var_tfae, T2var_diverge)
+- The discrete-time version of the failure of transversality when `r < g` and the surplus is a nonzero constant
+  (T3_no_transversality). RvsG.lean has the continuous-time version.
+- The form that combines boundedness, transversality and the intertemporal budget constraint into one
+  equivalence (T2_tfae)
+
+We searched the following. This does not guarantee completeness.
 
 - GitHub Lean code (transversality, no-Ponzi, government debt, public debt, debt ratio,
   fiscal sustainability, intertemporal budget, budget constraint)
 - All files of MathEconLib, econlib and the two EconCSLib projects, by keyword. LeanEconomics was searched
   in the same way on 2026-12-20.
+- All repositories of the LeanEconomics organization, cloned and searched by keyword (2026-12-20)
 - The web, for formalizations of government debt in proof assistants (Lean, Coq, Isabelle)
 
 ## Building
