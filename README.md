@@ -243,3 +243,4 @@ This repository is archived on Zenodo, with the following DOIs.
   which always points to the latest version.
 - [10.5281/zenodo.24735049](https://doi.org/10.5281/zenodo.24735049): the DOI specific to v0.1.0.
 - [10.5281/zenodo.25432863](https://doi.org/10.5281/zenodo.25432863): the DOI specific to v0.1.1.
+- [10.5281/zenodo.25454993](https://doi.org/10.5281/zenodo.25454993): the DOI specific to v0.1.2.

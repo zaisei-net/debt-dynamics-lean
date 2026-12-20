@@ -21,6 +21,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25432863"
     description: "Version 0.1.1"
+  - type: doi
+    value: "10.5281/zenodo.25454993"
+    description: "Version 0.1.2"
 license: Apache-2.0
 repository-code: "https://github.com/zaisei-net/debt-dynamics-lean"
 url: "https://zaisei-net.github.io/debt-dynamics-lean/"

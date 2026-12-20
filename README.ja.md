@@ -218,3 +218,4 @@ lake env lean scripts/Axioms.lean
 - [10.5281/zenodo.24735048](https://doi.org/10.5281/zenodo.24735048)：すべての版に共通する DOI であり、常に最新の版を指す。
 - [10.5281/zenodo.24735049](https://doi.org/10.5281/zenodo.24735049)：v0.1.0 に固有の DOI である。
 - [10.5281/zenodo.25432863](https://doi.org/10.5281/zenodo.25432863)：v0.1.1 に固有の DOI である。
+- [10.5281/zenodo.25454993](https://doi.org/10.5281/zenodo.25454993)：v0.1.2 に固有の DOI である。
