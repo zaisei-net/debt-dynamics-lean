@@ -180,10 +180,13 @@ Lean による経済学と金融の形式化には、次のものがある。
   AppliedModelingLib に改名した nikhgarg/EconCSLib）。どちらも、経済学と計算機科学の境界領域を対象にしている。
 
 このリポジトリの公開の時点では、上記の RvsG.lean を見落としていた。2026-12-20 に LeanEconomics の組織の
-すべてのリポジトリを調べて見つけた。比べた結果、このリポジトリに固有に残るのは次の三点であり、
-どれも数学として新しい内容ではない。定理ごとの対応は [docs/先行研究との対応.md](docs/先行研究との対応.md) にまとめた。
+すべてのリポジトリを調べて見つけた。2026-12-24 に調べ直し、`a` が時間とともに変わる場合の結果の一部
+（T1var と、T2var_tfae のうち横断性条件と予算制約の同値）も、LeanEconomics の組織の別のファイルで
+証明されていることが分かった。v0.1.2 では、これらをこのリポジトリに固有の結果としていた。
+比べた結果、このリポジトリに固有に残るのは次の三点であり、どれも数学として新しい内容ではない。定理ごとの対応は [docs/先行研究との対応.md](docs/先行研究との対応.md) にまとめた。
 
-- `a` が時間とともに変わる場合の離散時間の結果（T1var、T2var_tfae、T2var_diverge）
+- `a` が時間とともに変わる場合の離散時間の結果のうち、有界性に関わる部分
+  （T2var_tfae の有界性と横断性条件の同値、T2var_diverge）
 - `r < g` で黒字が一定でゼロでないとき、横断性条件が成り立たないことの離散時間版（T3_no_transversality）。
   RvsG.lean には連続時間版がある。
 - 有界性、横断性条件、異時点間の予算制約を一つの同値にまとめた形（T2_tfae）
@@ -193,7 +196,8 @@ Lean による経済学と金融の形式化には、次のものがある。
 - GitHub の Lean のコードの検索（transversality、no-Ponzi、government debt、public debt、
   debt ratio、fiscal sustainability、intertemporal budget、budget constraint）
 - MathEconLib、econlib、EconCSLib（二つ）の全ファイルの語句の検索。LeanEconomics は 2026-12-20 に同じ方法で調べた。
-- LeanEconomics の組織のすべてのリポジトリの clone と語句の検索（2026-12-20）
+- LeanEconomics の組織のすべてのリポジトリの clone と語句の検索（2026-12-20）と、
+  定理名、ファイルの見出し、主張の形による検索（2026-12-24）
 - 証明支援系（Lean、Coq、Isabelle）による政府債務の形式化のウェブ検索
 
 ## ビルド

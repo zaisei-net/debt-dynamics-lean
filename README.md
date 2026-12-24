@@ -200,11 +200,15 @@ Lean formalizations of economics and finance include the following.
   AppliedModelingLib). Both address the boundary between economics and computer science.
 
 When this repository was published, we overlooked RvsG.lean above. We found it on 2026-12-20 by searching all
-repositories of the LeanEconomics organization. After comparing the two, what remains specific to this repository
-is the following three points, none of which is new mathematics. The theorem-by-theorem correspondence is in
+repositories of the LeanEconomics organization. We searched again on 2026-12-24 and found that part of the results
+for a time-varying `a` (T1var, and the equivalence of transversality and the budget constraint in T2var_tfae) is also
+proved in other files of the LeanEconomics organization. In v0.1.2 we had described these as specific to this
+repository. After the comparison, what remains specific to this repository is the following three points, none of
+which is new mathematics. The theorem-by-theorem correspondence is in
 [docs/prior-work-correspondence.md](docs/prior-work-correspondence.md).
 
-- The discrete-time results for a time-varying `a` (T1var, T2var_tfae, T2var_diverge)
+- The part of the discrete-time results for a time-varying `a` that concerns boundedness
+  (the equivalence of boundedness and transversality in T2var_tfae, and T2var_diverge)
 - The discrete-time version of the failure of transversality when `r < g` and the surplus is a nonzero constant
   (T3_no_transversality). RvsG.lean has the continuous-time version.
 - The form that combines boundedness, transversality and the intertemporal budget constraint into one
@@ -216,7 +220,8 @@ We searched the following. This does not guarantee completeness.
   fiscal sustainability, intertemporal budget, budget constraint)
 - All files of MathEconLib, econlib and the two EconCSLib projects, by keyword. LeanEconomics was searched
   in the same way on 2026-12-20.
-- All repositories of the LeanEconomics organization, cloned and searched by keyword (2026-12-20)
+- All repositories of the LeanEconomics organization, cloned and searched by keyword (2026-12-20), and by theorem
+  name, file header and form of statement (2026-12-24)
 - The web, for formalizations of government debt in proof assistants (Lean, Coq, Isabelle)
 
 ## Building

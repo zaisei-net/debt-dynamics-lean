@@ -3,6 +3,22 @@
 All notable changes to this project are recorded in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.3] - 2026-12-24
+
+Documentation only. The Lean statements and proofs are unchanged from 0.1.2.
+
+### Fixed
+
+- Corrected the novelty statement in the READMEs again. T1var_pv_identity, and the equivalence of transversality and
+  the budget constraint in T2var_tfae, are already proved in other files of the LeanEconomics organization
+  (`gb_iterate`, `wealth_pv_identity`, `varDisc_tendsto_zero_iff`, `pv_discount_iff`). Version 0.1.2 described them as
+  specific to this repository, because the search relied on the names used in RvsG.lean. For a time-varying `a`, what
+  remains specific is the part on boundedness.
+
+### Added
+
+- A section on other LeanEconomics files in `docs/prior-work-correspondence.md` and `docs/先行研究との対応.md`.
+
 ## [0.1.2] - 2026-12-20
 
 Documentation only. The Lean statements and proofs are unchanged from 0.1.1.

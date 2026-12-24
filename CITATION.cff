@@ -27,8 +27,8 @@ identifiers:
 license: Apache-2.0
 repository-code: "https://github.com/zaisei-net/debt-dynamics-lean"
 url: "https://zaisei-net.github.io/debt-dynamics-lean/"
-version: "0.1.2"
-date-released: "2026-12-20"
+version: "0.1.3"
+date-released: "2026-12-24"
 keywords:
   - Lean 4
   - Mathlib
